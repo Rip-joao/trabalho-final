@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<section id="infantis"></section>
+ <style>
+
+       body {
+      margin: 0;
+      font-family: "Maven Pro", sans-serif;
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b2b2b;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav {
+      background-color: #ff6000;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .banner {
+      background-image: ur;
+      background-size: cover;
+      background-position: center;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    .banner h2 {
+      font-size: 2rem;
+      background: rgba(3, 2, 2, 0.4);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    .produto {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .produto:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+
+    .produto img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .produto h3 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .preco {
+      color: #ff6000;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    button {
+      background-color: #0ba36f;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #08935f;
+    }
+
+    
+    footer {
+      background-color: #2b2b2b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+
+  </style>
+   <nav>
+    <a href="trabalhoFinal.html">Início</a>
+    <a href="masculinos.html">Masculino</a>
+    <a href="femininos.html">Feminino</a>
+    <a href="infantis.html">Infantil</a>
+    <a href="esportivo.html">Espotivo</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Sapatos</title>
+</head>
+<body>
+    <h2><i>Tênis Casual Infantil</i></h2>
+
+    <section class="produtos">
+    <div class="produto">
+      <img src="https://down-br.img.susercontent.com/file/sg-11134201-7rbku-lmhh76aapjrf6a" alt="Tenis Nike Air Jordan Infantil ">
+      <h3>Tênis Nike Air Jordan Infantil</h3>
+      <p class="preco">R$ 234,99</p>
+      <button onclick="comprar('TTenis Nike Air Jordan Infantil')">comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://cdn.awsli.com.br/1765/1765644/produto/321837802/939_5329_tenis_menina_infantil_rosa_com_luz_de_led_colorida-vnnku6yaxl.jpg" alt="Tenis Infantil Botinha De Menina Com Luzinha De Led Que Pisca Borboleta Rosa">
+      <h3>Tênis Infantil Botinha De Menina </h3>
+      <p class="preco">R$ 159,99</p>
+      <button onclick="comprar('Tenis Infantil Botinha De Menina Com Luzinha De Led Que Pisca Borboleta Rosa')">comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://down-br.img.susercontent.com/file/sg-11134201-7rd3n-lu0pfdglcmq16e" alt="enis Infantil Nike Air Jordan 1 Botinha">
+      <h3>Tênis Infantil Nike Air Jordan  </h3>
+      <p class="preco">R$ 278,99 </p>
+      <button onclick="comprar('enis Infantil Nike Air Jordan 1 Botinha')">comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://down-br.img.susercontent.com/file/sg-11134201-7rbli-ll55yw0ao6r828" alt="TTenis Air Jordan Botinha Nike Infantil Cano Alto Femenino & Masculino Lançamento">
+      <h3>Tênis Air Jordan Botinha Nike Infantil  </h3>
+      <p class="preco">R$ 250,90</p>
+      <button onclick="comprar('Tenis Air Jordan Botinha Nike Infantil Cano Alto Femenino & Masculino Lançamento')">comprar</button>
+    </div>
+    
+  </section>
+    <h2>Carrin de compras</h2>
+  <ul id="comprar"></ul>
+
+  <script>
+    const lista = document.getElementById("comprar");
+
+    async function cadastrarvisitantes(comprar) {
+      try {
+        // Seleciona a rota a ser usada
+        const resposta = await fetch('http://localhost:3000/cadProduto', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          // Encaminha os dados que vieram como parametro no corpo do arquivo JSON
+          body: JSON.stringify({
+            comprar: comprar,
+        
+          })
+      });
+
+      // A variável dados recebe um objeto produto
+      const dados = await resposta.json();
+
+      if (resposta.ok) {
+        console.log("O produto foi cadastrado com sucesso")
+      } else {
+        switch (resposta.status) {
+          case 400:
+            console.warn('⚠️ Produto não encontrado');
+            break;
+          case 401:
+            console.warn('⚠️ Produto não encontrado');
+            break;
+          case 500:
+            console.warn('💥 Erro interno no servidor. Tente novamente mais tarde.');
+            break;
+          default:
+            console.warn(`❗ Erro inesperado: ${resposta.status}`);
+        }
+
+        console.debug('Detalhes do erro:', dados.mensagem || dados);
+      }
+    } catch (erro) {
+      console.error('🚫 Erro ao tentar buscar o produto:', erro.message);
+    }}
+
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // impede o reload da página
+
+      const nome = document.getElementById("comprar").value;
+
+
+      nomeUpper = nome.toUpperCase();
+      // cadastra o produto no banco de dados
+      cadastrarProduto(comprar);
+
+      // cria o item da lista
+      const li = document.createElement("li");
+      li.textContent = `${comprar}`;
+
+      // adiciona na lista
+      lista.appendChild(li);
+
+      // limpa os campos
+      form.reset();
+    });
+  </script>
+    
+    
+</body>
+</html>

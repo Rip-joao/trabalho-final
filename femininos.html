@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<section id="Feminino"></section>
+ <style>
+
+       body {
+      margin: 0;
+      font-family: "Maven Pro", sans-serif;
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b2b2b;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav {
+      background-color: #ff6000;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .banner {
+      background-image: ur;
+      background-size: cover;
+      background-position: center;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    .banner h2 {
+      font-size: 2rem;
+      background: rgba(3, 2, 2, 0.4);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    .produto {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .produto:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+
+    .produto img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .produto h3 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .preco {
+      color: #ff6000;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    button {
+      background-color: #0ba36f;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #08935f;
+    }
+
+    
+    footer {
+      background-color: #2b2b2b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+
+  </style>
+   <nav>
+    <a href="trabalhoFinal.html">Início</a>
+    <a href="masculinos.html">Masculino</a>
+    <a href="femininos.html">Feminino</a>
+    <a href="infantis.html">Infantil</a>
+    <a href="esportivo.html">Espotivo</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Sapatos</title>
+</head>
+<body>
+    <h2><i>Tênis Casual Feminino</i></h2>
+
+    <section class="produtos">
+    <div class="produto">
+      <img src="https://usercontent.one/wp/www.leveshoes.com.br/wp-content/uploads/2023/04/Tenis-Feminino-Adidas-Superstar-Plataforma-preto.jpeg?media=1761418213" alt="Tênis Adidas Feminino">
+      <h3>Tênis Feminino Adidas Superstar </h3>
+      <p class="preco">R$ 478,99</p>
+      <button onclick="comprar('Tênis Adidas Feminino')">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://usercontent.one/wp/www.leveshoes.com.br/wp-content/uploads/2023/04/Tenis-Prada-Milano-Chunky-Sneaker-Blogueira-Branco.jpeg?media=1761418213" alt="Tênis Prada Milano Chunky Sneaker Blogueira">
+      <h3>Tênis Prada Milano Chunky </h3>
+      <p class="preco">R$ 290,90</p>
+      <button onclick="comprar('Tênis Prada Milano Chunky Sneaker Blogueira')">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://usercontent.one/wp/www.leveshoes.com.br/wp-content/uploads/2023/04/Tenis-Nike-Air-Plat-Force-nude-568x757.jpeg?media=1761418213" alt="Tênis Nike Air Plat Force">
+      <h3>Tênis Feminino Adidas Superstar</h3>
+      <p class="preco">R$ 245,99 </p>
+      <button onclick="comprar('Tênis Nike Air Plat Force')">Comprar</button>
+    </div>
+
+    <div class="produto">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlVcecgBkIqnwCCBRM6S_SW2K8UMcdigI7Ug&s" alt="Tênis Nike Shox Feminino">
+      <h3>Tênis Feminino Adidas Superstar  </h3>
+      <p class="preco">R$ 345,90</p>
+      <button onclick="comprar('Tênis Nike Shox Feminino')">Comprar</button>
+    </div>
+    
+  </section>
+    
+    
+</body>
+</html>
